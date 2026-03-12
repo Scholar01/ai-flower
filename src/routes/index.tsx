@@ -4,7 +4,7 @@ export const Route = createFileRoute('/')({ component: App })
 
 function App() {
   return (
-    <main className='page-wrap px-4 pt-14 pb-8'>
+    <main>
       <h1>Hello World</h1>
     </main>
   )
