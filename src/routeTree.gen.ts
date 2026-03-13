@@ -9,50 +9,204 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as HomeRouteImport } from './routes/_home'
+import { Route as HomeIndexRouteImport } from './routes/_home/index'
+import { Route as HomeTemplatesRouteImport } from './routes/_home/templates'
+import { Route as HomeStorageSettingsRouteImport } from './routes/_home/storage-settings'
+import { Route as HomeProjectsRouteImport } from './routes/_home/projects'
+import { Route as HomeFilesRouteImport } from './routes/_home/files'
+import { Route as HomeAssetsRouteImport } from './routes/_home/assets'
+import { Route as HomeApiManagementRouteImport } from './routes/_home/api-management'
 
-const IndexRoute = IndexRouteImport.update({
+const HomeRoute = HomeRouteImport.update({
+  id: '/_home',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomeIndexRoute = HomeIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => HomeRoute,
+} as any)
+const HomeTemplatesRoute = HomeTemplatesRouteImport.update({
+  id: '/templates',
+  path: '/templates',
+  getParentRoute: () => HomeRoute,
+} as any)
+const HomeStorageSettingsRoute = HomeStorageSettingsRouteImport.update({
+  id: '/storage-settings',
+  path: '/storage-settings',
+  getParentRoute: () => HomeRoute,
+} as any)
+const HomeProjectsRoute = HomeProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => HomeRoute,
+} as any)
+const HomeFilesRoute = HomeFilesRouteImport.update({
+  id: '/files',
+  path: '/files',
+  getParentRoute: () => HomeRoute,
+} as any)
+const HomeAssetsRoute = HomeAssetsRouteImport.update({
+  id: '/assets',
+  path: '/assets',
+  getParentRoute: () => HomeRoute,
+} as any)
+const HomeApiManagementRoute = HomeApiManagementRouteImport.update({
+  id: '/api-management',
+  path: '/api-management',
+  getParentRoute: () => HomeRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
+  '/': typeof HomeIndexRoute
+  '/api-management': typeof HomeApiManagementRoute
+  '/assets': typeof HomeAssetsRoute
+  '/files': typeof HomeFilesRoute
+  '/projects': typeof HomeProjectsRoute
+  '/storage-settings': typeof HomeStorageSettingsRoute
+  '/templates': typeof HomeTemplatesRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
+  '/api-management': typeof HomeApiManagementRoute
+  '/assets': typeof HomeAssetsRoute
+  '/files': typeof HomeFilesRoute
+  '/projects': typeof HomeProjectsRoute
+  '/storage-settings': typeof HomeStorageSettingsRoute
+  '/templates': typeof HomeTemplatesRoute
+  '/': typeof HomeIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
+  '/_home': typeof HomeRouteWithChildren
+  '/_home/api-management': typeof HomeApiManagementRoute
+  '/_home/assets': typeof HomeAssetsRoute
+  '/_home/files': typeof HomeFilesRoute
+  '/_home/projects': typeof HomeProjectsRoute
+  '/_home/storage-settings': typeof HomeStorageSettingsRoute
+  '/_home/templates': typeof HomeTemplatesRoute
+  '/_home/': typeof HomeIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/api-management'
+    | '/assets'
+    | '/files'
+    | '/projects'
+    | '/storage-settings'
+    | '/templates'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/api-management'
+    | '/assets'
+    | '/files'
+    | '/projects'
+    | '/storage-settings'
+    | '/templates'
+    | '/'
+  id:
+    | '__root__'
+    | '/_home'
+    | '/_home/api-management'
+    | '/_home/assets'
+    | '/_home/files'
+    | '/_home/projects'
+    | '/_home/storage-settings'
+    | '/_home/templates'
+    | '/_home/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
+  HomeRoute: typeof HomeRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/_home': {
+      id: '/_home'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof HomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_home/': {
+      id: '/_home/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof HomeIndexRouteImport
+      parentRoute: typeof HomeRoute
+    }
+    '/_home/templates': {
+      id: '/_home/templates'
+      path: '/templates'
+      fullPath: '/templates'
+      preLoaderRoute: typeof HomeTemplatesRouteImport
+      parentRoute: typeof HomeRoute
+    }
+    '/_home/storage-settings': {
+      id: '/_home/storage-settings'
+      path: '/storage-settings'
+      fullPath: '/storage-settings'
+      preLoaderRoute: typeof HomeStorageSettingsRouteImport
+      parentRoute: typeof HomeRoute
+    }
+    '/_home/projects': {
+      id: '/_home/projects'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof HomeProjectsRouteImport
+      parentRoute: typeof HomeRoute
+    }
+    '/_home/files': {
+      id: '/_home/files'
+      path: '/files'
+      fullPath: '/files'
+      preLoaderRoute: typeof HomeFilesRouteImport
+      parentRoute: typeof HomeRoute
+    }
+    '/_home/assets': {
+      id: '/_home/assets'
+      path: '/assets'
+      fullPath: '/assets'
+      preLoaderRoute: typeof HomeAssetsRouteImport
+      parentRoute: typeof HomeRoute
+    }
+    '/_home/api-management': {
+      id: '/_home/api-management'
+      path: '/api-management'
+      fullPath: '/api-management'
+      preLoaderRoute: typeof HomeApiManagementRouteImport
+      parentRoute: typeof HomeRoute
     }
   }
 }
 
+interface HomeRouteChildren {
+  HomeApiManagementRoute: typeof HomeApiManagementRoute
+  HomeAssetsRoute: typeof HomeAssetsRoute
+  HomeFilesRoute: typeof HomeFilesRoute
+  HomeProjectsRoute: typeof HomeProjectsRoute
+  HomeStorageSettingsRoute: typeof HomeStorageSettingsRoute
+  HomeTemplatesRoute: typeof HomeTemplatesRoute
+  HomeIndexRoute: typeof HomeIndexRoute
+}
+
+const HomeRouteChildren: HomeRouteChildren = {
+  HomeApiManagementRoute: HomeApiManagementRoute,
+  HomeAssetsRoute: HomeAssetsRoute,
+  HomeFilesRoute: HomeFilesRoute,
+  HomeProjectsRoute: HomeProjectsRoute,
+  HomeStorageSettingsRoute: HomeStorageSettingsRoute,
+  HomeTemplatesRoute: HomeTemplatesRoute,
+  HomeIndexRoute: HomeIndexRoute,
+}
+
+const HomeRouteWithChildren = HomeRoute._addFileChildren(HomeRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
+  HomeRoute: HomeRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
